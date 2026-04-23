@@ -1,0 +1,416 @@
+/* ===== 전체 기본 설정 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+  background-color: #f4f6fa;
+  color: #222;
+  line-height: 1.6;
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ===== 헤더 ===== */
+header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+header p {
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+/* ===== 검색창 ===== */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+#schoolInput {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 2px solid #e0e4ec;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#schoolInput:focus {
+  border-color: #667eea;
+}
+
+#searchBtn {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#searchBtn:hover {
+  background: #5568d3;
+}
+
+/* ===== 학교 검색 결과 목록 ===== */
+#schoolList {
+  margin-bottom: 20px;
+}
+
+.school-item {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.school-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.school-item .name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.school-item .region {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* ===== 탭 메뉴 ===== */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px;
+  font-size: 15px;
+  background: white;
+  border: 2px solid #e0e4ec;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.tab-btn.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+/* ===== 탭 내용 영역 ===== */
+main {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  min-height: 300px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ===== 반응형 (모바일 대응) ===== */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  
+  header {
+    padding: 20px;
+  }
+  
+  header h1 {
+    font-size: 22px;
+  }
+  
+  .tab-btn {
+    font-size: 13px;
+    padding: 10px 6px;
+  }
+}
+/* ===== 날짜 선택기 ===== */
+.date-picker {
+  background: #f4f6fa;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-picker label {
+  font-weight: bold;
+  color: #555;
+}
+
+.date-picker input[type="date"] {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ===== 급식 카드 ===== */
+.meal-card {
+  background: #fafbff;
+  border-left: 4px solid #667eea;
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.meal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #ddd;
+}
+
+.meal-header h3 {
+  font-size: 18px;
+  color: #333;
+}
+
+.calorie {
+  font-size: 13px;
+  color: #888;
+}
+
+.dish-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.dish-list li {
+  padding: 4px 0;
+  color: #444;
+  font-size: 15px;
+}
+
+.dish-list li::before {
+  content: "• ";
+  color: #667eea;
+  font-weight: bold;
+  margin-right: 6px;
+}
+/* ===== 월 선택기 ===== */
+.month-picker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: #f4f6fa;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.month-btn {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.month-btn:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.month-label {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  min-width: 150px;
+  text-align: center;
+}
+
+/* ===== 학사일정 목록 ===== */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.schedule-item {
+  display: flex;
+  gap: 16px;
+  padding: 14px 16px;
+  background: #fafbff;
+  border-left: 4px solid #764ba2;
+  border-radius: 6px;
+  align-items: center;
+}
+
+.schedule-date {
+  min-width: 70px;
+  text-align: center;
+  border-right: 1px dashed #ddd;
+  padding-right: 16px;
+}
+
+.schedule-date .mmdd {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  color: #764ba2;
+}
+
+.schedule-date .dow {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.schedule-info .event-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.schedule-info .event-content {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
+/* ===== 시간표 컨트롤 ===== */
+.timetable-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #f4f6fa;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.timetable-controls label {
+  font-weight: bold;
+  color: #555;
+  font-size: 14px;
+}
+
+.timetable-controls select {
+  margin-left: 6px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.timetable-controls button {
+  padding: 8px 18px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.timetable-controls button:hover {
+  background: #5568d3;
+}
+
+/* ===== 시간표 테이블 ===== */
+.timetable {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.timetable th, .timetable td {
+  padding: 10px 6px;
+  text-align: center;
+  border: 1px solid #e0e4ec;
+}
+
+.timetable thead th {
+  background: #667eea;
+  color: white;
+  font-weight: 600;
+}
+
+.timetable .tt-date {
+  font-size: 11px;
+  opacity: 0.85;
+  font-weight: normal;
+}
+
+.timetable .period-cell {
+  background: #f4f6fa;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.timetable tbody tr:hover {
+  background: #fafbff;
+}
+
+/* ===== 푸터 ===== */
+footer {
+  margin-top: 30px;
+  padding: 20px;
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+}
